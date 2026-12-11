@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أُنْس · رفيقك في القرآن</title>
+<meta name="description" content="أُنْس: تطبيق أندرويد للقرآن الكريم. حفظ ذكي بالتسميع، مصحف بعدة روايات مع تلوين التجويد، تلاوات بدون إنترنت، ورد يومي ومنبّه ومؤذن، ووضع ليلي. الإصدار 1.0.3.">
+<meta property="og:title" content="أُنْس · Uns">
+<meta property="og:description" content="رفيقك في القرآن: احفظ، اقرأ، واستمع حتى بدون إنترنت.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="site-assets/uns-icon.jpg">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="site-assets/uns-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#0B1220; --bg2:#0F1724; --card:#18233A; --card2:#1F2B44; --line:#2A3A58;
+  --text:#EAF0F8; --muted:#97A8C2; --sky:#7FB3D5; --sky-ink:#0A1626;
+  --radius:28px;
+  --display:"Amiri","Noto Naskh Arabic","Traditional Arabic",Georgia,serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:transparent;color:var(--text);font-family:var(--body);line-height:1.8;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:980px;margin-inline:auto;padding-inline:20px}
+
+/* background */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 88% -10%,rgba(127,179,213,.17),transparent 62%),
+    radial-gradient(800px 600px at -8% 30%,rgba(60,90,160,.20),transparent 62%),
+    linear-gradient(180deg,#0F1724 0%,#0B1220 60%,#09101C 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%237FB3D5' stroke-opacity='.075' stroke-width='1'%3E%3Cpath d='M44 8 52 36 80 44 52 52 44 80 36 52 8 44 36 36Z'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 40%,transparent 80%);
+          mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 40%,transparent 80%)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:1.6rem;font-weight:700;color:var(--sky)}
+.brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 0 0 1px rgba(127,179,213,.4)}
+nav{display:flex;gap:20px;margin-inline-start:auto;font-size:.92rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.lang{font:inherit;font-size:.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 16px;cursor:pointer}
+.lang:hover{border-color:var(--sky)}
+@media (max-width:600px){nav{display:none}.lang{margin-inline-start:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:210px 1fr;gap:44px;align-items:center;padding:60px 0 52px}
+.hero img{width:210px;height:210px;border-radius:48px;box-shadow:0 0 0 1px rgba(127,179,213,.35),0 0 100px rgba(127,179,213,.20),0 30px 70px rgba(0,0,0,.6)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(3.8rem,12vw,6.4rem);line-height:1.05;margin:0;color:var(--sky);text-shadow:0 0 44px rgba(127,179,213,.30)}
+.tag{font-size:1.25rem;margin:10px 0 6px}
+.lead{color:var(--muted);margin:0 0 26px;max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:18px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn:hover{border-color:var(--sky)}
+.btn.main{background:var(--sky);color:var(--sky-ink);border-color:var(--sky);box-shadow:0 12px 34px rgba(127,179,213,.25)}
+.btn.main:hover{filter:brightness(1.07)}
+.meta{margin:14px 0 0;color:var(--muted);font-size:.85rem}
+@media (max-width:660px){.hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding-top:38px}.cta{justify-content:center}.hero img{width:150px;height:150px;border-radius:36px}}
+
+/* sections */
+section{padding:50px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-size:2.1rem;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 28px}
+
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 min(62vw,236px);margin:0;scroll-snap-align:center;text-align:center}
+.shot img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 22px 50px rgba(0,0,0,.55)}
+.shot figcaption{margin-top:12px;color:var(--muted);font-size:.9rem}
+@media (min-width:980px){.shots{overflow:visible}.shot{flex:1 1 0}}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.feature{background:linear-gradient(180deg,rgba(31,43,68,.85),rgba(24,35,58,.7));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.feature h3{margin:0 0 6px;font-size:1.08rem;color:var(--sky)}
+.feature p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* release */
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(24,35,58,.8)}
+dt,dd{margin:0;padding:14px 20px;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}
+dl>:nth-last-child(-n+2){border-bottom:0}
+.rel{margin:18px 0 0;color:var(--muted);font-size:.93rem}
+.rel a{color:var(--sky)}
+.note{margin-top:18px;padding:16px 20px;border-radius:20px;border:1px dashed var(--line);color:var(--muted);font-size:.93rem}
+ol{margin:0;padding-inline-start:1.4em}
+li{margin-bottom:10px}
+li::marker{color:var(--sky);font-weight:700}
+
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:.88rem}
+footer a{color:var(--text)}
+[data-l]{display:none}
+html[lang="ar"] [data-l="ar"],html[lang="en"] [data-l="en"]{display:revert}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="site-assets/uns-icon.jpg" alt="">أُنْس</a>
+    <nav>
+      <a href="#shots"><span data-l="ar">لقطات</span><span data-l="en">Screenshots</span></a>
+      <a href="#features"><span data-l="ar">المزايا</span><span data-l="en">Features</span></a>
+      <a href="#release"><span data-l="ar">الإصدار</span><span data-l="en">Release</span></a>
+      <a href="#install"><span data-l="ar">التثبيت</span><span data-l="en">Install</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Language">English</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <img src="site-assets/uns-icon.jpg" alt="شعار أُنْس">
+    <div>
+      <h1>أُنْس</h1>
+      <p class="tag">
+        <span data-l="ar">رفيقك في القرآن: احفظ، اقرأ، واستمع حتى بدون إنترنت.</span>
+        <span data-l="en">Your Quran companion: memorise, read, and listen even offline.</span>
+      </p>
+      <p class="lead">
+        <span data-l="ar">تطبيق أندرويد للقرآن الكريم: حفظ ذكي بالتسميع، ومصحف بعدة روايات مع تلوين التجويد، وتلاوات بدون إنترنت، وورد يومي ومنبّه ومؤذن، ووضع ليلي.</span>
+        <span data-l="en">An Android Quran app: smart memorisation by recitation, a mushaf with several riwayat and colour-coded tajweed, offline recitations, a daily wird with alarm and prayer times, and a night mode.</span>
+      </p>
+      <div class="cta">
+        <a class="btn main" id="dl" href="#"><span data-l="ar">تنزيل لأندرويد</span><span data-l="en">Download for Android</span></a>
+        <a class="btn" id="repo" href="#"><span data-l="ar">المستودع</span><span data-l="en">Repository</span></a>
+      </div>
+      <p class="meta">App_Uns.apk · <span data-l="ar">الإصدار 1.0.3 · حوالي 64 ميجابايت</span><span data-l="en">Version 1.0.3 · about 64 MB</span></p>
+    </div>
+  </div>
+
+  <section id="shots">
+    <h2><span data-l="ar">لقطات من التطبيق</span><span data-l="en">Screenshots</span></h2>
+    <p class="sub"><span data-l="ar">من الإصدار 1.0.3 على هاتف أندرويد.</span><span data-l="en">From version 1.0.3 on an Android phone.</span></p>
+    <div class="shots">
+      <figure class="shot"><img src="site-assets/n-home.jpg" width="540" height="1147" loading="lazy" alt="الشاشة الرئيسية بالوضع الليلي: الورد اليومي وقائمة الأقسام">
+        <figcaption><span data-l="ar">الرئيسية والورد اليومي</span><span data-l="en">Home &amp; daily wird</span></figcaption></figure>
+      <figure class="shot"><img src="site-assets/n-mushaf.jpg" width="540" height="1147" loading="lazy" alt="المصحف برواية ورش مع دليل ألوان التجويد">
+        <figcaption><span data-l="ar">المصحف والروايات</span><span data-l="en">Mushaf &amp; riwayat</span></figcaption></figure>
+      <figure class="shot"><img src="site-assets/shot-memorize.jpg" width="540" height="1147" loading="lazy" alt="شاشة الحفظ الذكي مع إخفاء النص والميكروفون">
+        <figcaption><span data-l="ar">الحفظ الذكي</span><span data-l="en">Smart memorisation</span></figcaption></figure>
+      <figure class="shot"><img src="site-assets/n-offline-ayat.jpg" width="540" height="1147" loading="lazy" alt="تنزيل التلاوات آية بآية للاستماع بدون إنترنت">
+        <figcaption><span data-l="ar">تلاوات بدون إنترنت (آية بآية)</span><span data-l="en">Offline, verse by verse</span></figcaption></figure>
+      <figure class="shot"><img src="site-assets/n-offline-sura.jpg" width="540" height="1147" loading="lazy" alt="تنزيل التلاوات بالسور كاملة">
+        <figcaption><span data-l="ar">تلاوات بدون إنترنت (بالسور)</span><span data-l="en">Offline, full surahs</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2><span data-l="ar">ما الذي يقدّمه</span><span data-l="en">What it does</span></h2>
+    <p class="sub"><span data-l="ar">أدوات الحفظ والمراجعة في مكان واحد.</span><span data-l="en">Memorisation and revision tools in one place.</span></p>
+    <div class="features">
+      <div class="feature">
+        <h3><span data-l="ar">الحفظ الذكي</span><span data-l="en">Smart memorisation</span></h3>
+        <p><span data-l="ar">اختار السورة والآية، وسمّع بصوتك فيصحّح لك الكلمات، مع إخفاء النص وتلميح وإعادة.</span><span data-l="en">Pick a surah and verse, recite aloud and get word-by-word correction, with hidden text, hints and replay.</span></p>
+      </div>
+      <div class="feature">
+        <h3><span data-l="ar">مصحف بعدة روايات</span><span data-l="en">Several riwayat</span></h3>
+        <p><span data-l="ar">حفص عن عاصم، وورش عن نافع، وقالون عن نافع، وروايات أخرى، مع ضبط حجم الخط.</span><span data-l="en">Hafs from Asim, Warsh from Nafi, Qalun from Nafi and more, with adjustable font size.</span></p>
+      </div>
+      <div class="feature">
+        <h3><span data-l="ar">تجويد ملوّن</span><span data-l="en">Colour-coded tajweed</span></h3>
+        <p><span data-l="ar">ألوان توضّح أحكام التجويد وأوجه الخلاف بين الروايات، ومعها دليل للألوان.</span><span data-l="en">Colours mark tajweed rules and differences between riwayat, with a colour legend.</span></p>
+      </div>
+      <div class="feature">
+        <h3><span data-l="ar">تلاوات بدون إنترنت</span><span data-l="en">Offline recitations</span></h3>
+        <p><span data-l="ar">نزّل القارئ كله آية بآية أو بالسور، مثل العفاسي وعبد الباسط والحصري والمنشاوي والسديس والمعيقلي.</span><span data-l="en">Download a whole reciter, verse by verse or by surah: Alafasy, Abdul Basit, Husary, Minshawi, Sudais, Muaiqly and more.</span></p>
+      </div>
+      <div class="feature">
+        <h3><span data-l="ar">ورد يومي ومنبّه ومؤذن</span><span data-l="en">Wird, alarm &amp; adhan</span></h3>
+        <p><span data-l="ar">حدّد عدد آيات وردك وتابع تقدّمك، مع تنبيه بموعده، ومواقيت الصلاة وتذكير بالأذان.</span><span data-l="en">Set your daily verses and track progress, with a reminder, plus prayer times and adhan reminders.</span></p>
+      </div>
+      <div class="feature">
+        <h3><span data-l="ar">بحث ومفضلة وملاحظات</span><span data-l="en">Search, favourites &amp; notes</span></h3>
+        <p><span data-l="ar">ابحث في السور والآيات والكلمات، واحفظ المفضلة، واكتب تدبّراتك، وبدّل للوضع الليلي.</span><span data-l="en">Search surahs, verses and words, save favourites, write reflections, and switch to night mode.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="release">
+    <h2><span data-l="ar">الإصدار 1.0.3</span><span data-l="en">Release 1.0.3</span></h2>
+    <p class="sub"><span data-l="ar">أحدث نسخة من التطبيق.</span><span data-l="en">The latest version of the app.</span></p>
+    <dl>
+      <dt><span data-l="ar">الملف</span><span data-l="en">File</span></dt><dd>App_Uns.apk</dd>
+      <dt><span data-l="ar">الإصدار</span><span data-l="en">Version</span></dt><dd>1.0.3</dd>
+      <dt><span data-l="ar">الحجم</span><span data-l="en">Size</span></dt><dd><span data-l="ar">حوالي 64 ميجابايت</span><span data-l="en">About 64 MB</span></dd>
+      <dt><span data-l="ar">المنصة</span><span data-l="en">Platform</span></dt><dd><span data-l="ar">أندرويد</span><span data-l="en">Android</span></dd>
+    </dl>
+    <p class="rel">
+      <span data-l="ar">بصمة الملف (SHA-256) ظاهرة في <a id="rel" href="#">صفحة الإصدار على GitHub</a> للتحقق منها قبل التثبيت.</span>
+      <span data-l="en">The file’s SHA-256 fingerprint is shown on the <a id="rel2" href="#">GitHub release page</a> so you can verify it before installing.</span>
+    </p>
+  </section>
+
+  <section id="install">
+    <h2><span data-l="ar">التثبيت والبدء</span><span data-l="en">Install &amp; start</span></h2>
+    <p class="sub"><span data-l="ar">أربع خطوات.</span><span data-l="en">Four steps.</span></p>
+    <ol>
+      <li><span data-l="ar">اضغط «تنزيل لأندرويد» وافتح الملف بعد انتهاء التنزيل.</span><span data-l="en">Tap “Download for Android” and open the file when it finishes.</span></li>
+      <li><span data-l="ar">اسمح بالتثبيت من هذا المصدر عندما يطلب الهاتف ذلك.</span><span data-l="en">Allow installs from this source when the phone asks.</span></li>
+      <li><span data-l="ar">أكمل التثبيت وافتح أُنْس.</span><span data-l="en">Finish installing and open Uns.</span></li>
+      <li><span data-l="ar">اختر الرواية وابدأ القراءة أو الحفظ.</span><span data-l="en">Choose a riwaya and start reading or memorising.</span></li>
+    </ol>
+    <div class="note">
+      <span data-l="ar">التطبيق حالياً غير متوفر على Google Play، فقد يظهر تحذير من الهاتف أثناء التثبيت، وهذا طبيعي لأنه من خارج المتجر. اختر «السماح بالتثبيت» أو «Install anyway» أو «متابعة التثبيت» حسب الرسالة، وأكمل بشكل عادي.</span>
+      <span data-l="en">The app is not on Google Play yet, so your phone may show a warning while installing. That is normal for apps from outside the store. Choose “Allow”, “Install anyway” or “Continue”, depending on the prompt, and finish the install.</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-l="ar">أُنْس · الإصدار 1.0.3</span><span data-l="en">Uns · version 1.0.3</span>
+    · <a id="issues" href="#"><span data-l="ar">الإبلاغ عن مشكلة</span><span data-l="en">Report an issue</span></a>
+  </div>
+</footer>
+
+<script>
+/* ===== عدّل السطر ده فقط: اسم_المستخدم/اسم_المستودع على GitHub ===== */
+var REPO = "eslammmm25/Uns";
+/* ================================================================== */
+var APK = "App_Uns.apk";
+var base = "https://github.com/" + REPO;
+document.getElementById("dl").href = base + "/releases/latest/download/" + APK;
+document.getElementById("repo").href = base;
+document.getElementById("issues").href = base + "/issues";
+document.getElementById("rel").href = base + "/releases/latest";
+document.getElementById("rel2").href = base + "/releases/latest";
+
+var root = document.documentElement, btn = document.getElementById("lang");
+function setLang(l){
+  root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+  btn.textContent = l === "ar" ? "English" : "العربية";
+  document.title = l === "ar" ? "أُنْس · رفيقك في القرآن" : "Uns · Your Quran companion";
+}
+btn.addEventListener("click", function(){ setLang(root.lang === "ar" ? "en" : "ar"); });
+</script>
+</body>
+</html>
